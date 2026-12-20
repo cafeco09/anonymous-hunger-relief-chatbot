@@ -1,0 +1,31 @@
+# Jekyll configuration for GitHub Pages
+# This site is a static single-page app (index.html + data.json).
+# Jekyll is used only for clean deployment on GitHub Pages.
+
+title: Global Anonymous Hunger Relief Matcher
+description: Match users anonymously to verified hunger-relief organizations worldwide. Optional reveal, donation amounts, and interest emails.
+
+# Do not use a theme — we serve our own index.html
+theme: null
+
+# Exclude files that should not be processed or published
+exclude:
+  - README.md
+  - .gitignore
+
+# Keep data.json available as a static asset
+include:
+  - data.json
+
+# Base URL (GitHub Pages project site)
+baseurl: "/anonymous-hunger-relief-chatbot"
+url: "https://cafeco09.github.io"
+
+# Disable unnecessary plugins
+plugins: []
+
+# Markdown settings (not heavily used here)
+markdown: kramdown
+
+# Safe mode for GitHub Pages
+safe: true

@@ -1,6 +1,6 @@
 # Global Anonymous Hunger Relief Matcher
 
-A simple static web app (suitable for GitHub Pages) that matches users to verified hunger-relief organizations **worldwide** based on their stated preferences.
+A simple static web app (suitable for GitHub Pages + Jekyll) that matches users to verified hunger-relief organizations **worldwide** based on their stated preferences.
 
 ## Features
 - Loads organization data from `data.json` (acts as the lightweight backend)
@@ -18,8 +18,19 @@ Feeding America (US), World Food Programme, Global FoodBanking Network, World Ce
 2. Describe what you want to support (e.g. “emergency meals in Asia”, “food banks in Africa”, “nutrition treatment”, “global disasters”).
 3. Optionally reveal the organization, choose an amount, or send an interest email.
 
-## GitHub Pages
-Once pushed to the `main` branch of a public repository, enable Pages in Settings → Pages → Deploy from branch → `/ (root)`.
+## GitHub Pages + Jekyll
+The repository includes:
+- `_config.yml` — Jekyll configuration (disables theme, keeps `data.json` available, sets baseurl)
+- `.nojekyll` — optional; remove it if you want full Jekyll processing
+
+### Enable Pages
+1. Go to the repo → **Settings** → **Pages**
+2. Source: **Deploy from a branch**
+3. Branch: `main` / folder: `/ (root)`
+4. Save
+
+Site will be available at:  
+https://cafeco09.github.io/anonymous-hunger-relief-chatbot/
 
 Impact data is drawn from publicly available organizational reports and websites. Contact emails are public-facing addresses and should be verified before any production use.
 
