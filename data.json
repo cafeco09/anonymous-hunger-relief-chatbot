@@ -8,6 +8,7 @@
       "focus": ["food bank", "distribution", "food rescue", "us"],
       "regions": ["united states", "us", "america", "north america"],
       "impact": "Nationwide network of 200+ food banks and 60,000+ programs distributing billions of meals annually in the US.",
+      "gender_support": "Supports families with children through food banks and school meal partnerships. Many programs prioritize households with kids and work with women-led community partners.",
       "type": "network",
       "scope": "national-us"
     },
@@ -19,6 +20,7 @@
       "focus": ["emergency", "global", "nutrition", "school meals", "humanitarian"],
       "regions": ["global", "worldwide", "africa", "asia", "middle east", "latin america", "crisis", "conflict"],
       "impact": "World's largest humanitarian food assistance organization. Supports over 100 million people yearly with emergency aid, nutrition, and resilience programs across dozens of countries.",
+      "gender_support": "Runs large-scale school feeding programs that help girls stay in school. Provides specialized nutrition support for pregnant and breastfeeding women and treatment for malnourished children, especially girls.",
       "type": "international",
       "scope": "global"
     },
@@ -30,6 +32,7 @@
       "focus": ["food bank", "global", "waste reduction", "agricultural recovery"],
       "regions": ["global", "africa", "asia", "latin america", "europe", "50 countries", "worldwide"],
       "impact": "Coordinates community-led food banks in 50+ countries. Served ~2 billion meals to 40+ million people while diverting hundreds of millions of kg of food from waste.",
+      "gender_support": "Member food banks often prioritize distributions to women-headed households and programs serving children. Partners with local groups that focus on girls' nutrition and family food security.",
       "type": "network",
       "scope": "global"
     },
@@ -41,6 +44,7 @@
       "focus": ["emergency", "hot meals", "disaster", "crisis", "chefs"],
       "regions": ["global", "worldwide", "disaster", "crisis", "haiti", "ukraine", "gaza", "caribbean", "latin america"],
       "impact": "Rapid-response chef-prepared meals. Has served hundreds of millions of meals in 50+ countries during disasters and humanitarian crises.",
+      "gender_support": "Provides hot meals to entire communities in crises, including women and girls. Works with local women cooks and prioritizes feeding families with children in disaster zones.",
       "type": "emergency",
       "scope": "global"
     },
@@ -52,6 +56,7 @@
       "focus": ["nutrition", "malnutrition", "treatment", "global", "water", "sanitation"],
       "regions": ["global", "africa", "asia", "middle east", "latin america", "50 countries"],
       "impact": "Reaches 20+ million people yearly. Treats hundreds of thousands of malnourished children and addresses root causes of hunger.",
+      "gender_support": "Specializes in treating severe acute malnutrition in children (with high focus on girls) and provides nutrition programs for pregnant and breastfeeding women. Runs community-based care that reaches adolescent girls.",
       "type": "nutrition",
       "scope": "global"
     },
@@ -63,6 +68,7 @@
       "focus": ["meals", "packaging", "global", "volunteer"],
       "regions": ["global", "worldwide", "africa", "asia", "latin america"],
       "impact": "Packages and distributes tens of millions of meals annually through volunteer events and partner networks worldwide.",
+      "gender_support": "Meals are distributed through partners that often run school feeding and community programs serving girls and women. Supports nutrition for children in partner countries.",
       "type": "meals",
       "scope": "global"
     },
@@ -74,6 +80,7 @@
       "focus": ["agriculture", "livestock", "sustainable", "long-term", "farming"],
       "regions": ["global", "africa", "asia", "latin america", "worldwide"],
       "impact": "Provides livestock, training, and sustainable agriculture support to help families achieve long-term food security and self-reliance.",
+      "gender_support": "Strong focus on women farmers. Provides livestock and training to women so they can improve household nutrition and income, which particularly benefits girls in the family.",
       "type": "agriculture",
       "scope": "global"
     },
@@ -85,6 +92,7 @@
       "focus": ["food aid", "housing", "global", "caribbean", "latin america"],
       "regions": ["caribbean", "latin america", "haiti", "jamaica", "global"],
       "impact": "Delivers food, housing, and development aid primarily in the Caribbean and Latin America, reaching millions with meals and basic support.",
+      "gender_support": "Provides food aid and support to families, with many programs reaching women and children. Supports school and community feeding that helps girls.",
       "type": "aid",
       "scope": "regional"
     },
@@ -96,6 +104,7 @@
       "focus": ["food bank", "india", "asia", "rescue"],
       "regions": ["india", "asia", "south asia"],
       "impact": "Network of food banks across India recovering surplus food and distributing it to communities facing hunger.",
+      "gender_support": "Distributes recovered food to communities, including programs focused on children and women-headed households in India.",
       "type": "network",
       "scope": "national-india"
     },
@@ -107,9 +116,10 @@
       "focus": ["food bank", "africa", "rescue", "distribution"],
       "regions": ["south africa", "africa"],
       "impact": "South Africa's largest food bank network, recovering and redistributing surplus food to reduce hunger and waste.",
+      "gender_support": "Redistributes surplus food to community organizations that serve vulnerable groups, including women and children in South Africa.",
       "type": "network",
       "scope": "national-africa"
     }
   ],
-  "notes": "Public impact data compiled from organizational websites and reports. Matching is keyword- and region-based. Expand this file to add more organizations worldwide. Contact emails are public-facing addresses; verify before production use."
+  "notes": "Public impact data compiled from organizational websites and reports. Matching is keyword- and region-based. gender_support field provides organization-specific information on support for girls, women, and children."
 }

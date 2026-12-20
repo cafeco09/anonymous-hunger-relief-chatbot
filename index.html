@@ -301,7 +301,6 @@ function matchOrg(query) {
     (org.focus || []).forEach(f => { if (q.includes(f.toLowerCase())) s += 2; });
     (org.regions || []).forEach(r => { if (q.includes(r.toLowerCase())) s += 3; });
     if (org.scope && q.includes(org.scope.split('-')[0])) s += 1;
-    // Boost nutrition / school meals for girls/women/children queries
     if ((q.includes('girl') || q.includes('women') || q.includes('child') || q.includes('maternal')) && 
         (org.focus.some(f => f.includes('nutrition') || f.includes('school')))) {
       s += 4;
@@ -388,18 +387,15 @@ function sendMessage() {
 
   const lower = text.toLowerCase();
 
-  // Special handling for gender / girls / women / children questions
-  if (lower.includes('girl') || lower.includes('women') || lower.includes('female') || lower.includes('child') || lower.includes('maternal') || lower.includes('how do they provide')) {
+  // Gender / girls / women / children — pull from database
+  if (lower.includes('girl') || lower.includes('women') || lower.includes('female') || lower.includes('child') || lower.includes('maternal') || lower.includes('how do they')) {
     matchedOrg = matchOrg(text);
-    addMessage(`Many hunger-relief organizations prioritize girls, women, and children because they are often the most vulnerable to malnutrition.<br><br>
-<strong>Common ways food reaches girls and women:</strong><br>
-• School feeding programs (girls stay in school longer when meals are provided)<br>
-• Maternal and child nutrition (treatment of severe acute malnutrition, micronutrient supplements)<br>
-• Community food banks and distributions that target households with children<br>
-• Cash or food assistance that women often control in households<br>
-• Emergency hot meals and nutrition programs in crisis settings<br><br>
-I’ve matched you to a verified effort that works in these areas. Public impact: ${matchedOrg.impact}<br><br>
-Would you like to support this kind of work? Choose an amount, express interest by email, or optionally reveal the organization.`);
+    const genderInfo = matchedOrg.gender_support || matchedOrg.impact;
+    addMessage(`Based on public data for the matched organization:<br><br>
+<strong>How they support girls, women, and children:</strong><br>
+${genderInfo}<br><br>
+<strong>Overall impact:</strong> ${matchedOrg.impact}<br><br>
+Would you like to support this work? Choose an amount, express interest by email, or optionally reveal the organization.`);
     showActions();
     return;
   }
