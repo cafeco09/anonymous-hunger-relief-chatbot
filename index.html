@@ -328,7 +328,7 @@ function showActions() {
   const emailBtn = document.createElement('button');
   emailBtn.className = 'email-btn';
   emailBtn.textContent = 'Express Interest via Email';
-  emailBtn.onclick = sendInterestEmail;
+  emailBtn.onclick = () => sendInterestEmail();
   amountsDiv.appendChild(emailBtn);
 
   const revealBtn = document.createElement('button');
@@ -347,21 +347,29 @@ function revealOrganization() {
 Reveal is optional. You can still donate or email without having seen this.`);
 }
 
-function sendInterestEmail() {
+function sendInterestEmail(amount = null) {
   if (!matchedOrg || !matchedOrg.email) {
     addMessage("No public contact email available for this match.");
     return;
   }
-  const subject = encodeURIComponent("Expressing Interest in Supporting Hunger Relief");
-  const body = encodeURIComponent(`Hello,\n\nI am interested in supporting efforts to combat hunger. Based on my preferences, I would like to learn more about how I can contribute or partner with organizations working on ${matchedOrg.type} relief.\n\nPlease let me know about current needs or ways to get involved.\n\nThank you,\n[Your Name]`);
+  const subject = encodeURIComponent(amount 
+    ? `Expressing Interest in Donating $${amount} to Hunger Relief`
+    : "Expressing Interest in Supporting Hunger Relief");
+  const amountLine = amount 
+    ? `I would like to contribute $${amount} to support ${matchedOrg.type} relief.\n\n`
+    : "";
+  const body = encodeURIComponent(`Hello,\n\nI am interested in supporting efforts to combat hunger. ${amountLine}Based on my preferences, I would like to learn more about how I can contribute or partner with organizations working on ${matchedOrg.type} relief.\n\nPlease let me know about current needs or ways to get involved.\n\nThank you,\n[Your Name]`);
   const mailto = `mailto:${matchedOrg.email}?subject=${subject}&body=${body}`;
   window.open(mailto, '_blank');
-  addMessage(`Opening your email client to contact the matched organization's public address. You can edit the message before sending. Note that this step reveals the recipient.`);
+  addMessage(amount 
+    ? `Opening your email client to express interest in donating $${amount}. You can edit the message before sending. Note that this step reveals the recipient.`
+    : `Opening your email client to contact the matched organization's public address. You can edit the message before sending. Note that this step reveals the recipient.`);
 }
 
 function selectAmount(amount) {
   if (!matchedOrg) return;
-  addMessage(`Thank you! Your $${amount} contribution has been noted for anonymous allocation to a verified program matching your criteria.<br><br><strong>Impact context:</strong> ${matchedOrg.impact}<br><br>In a full production system this would route securely through a payment processor. This demo records the intent only.<br><br>You can match another need or continue.`);
+  addMessage(`Thank you! Your $${amount} contribution has been noted for anonymous allocation to a verified program matching your criteria.<br><br><strong>Impact context:</strong> ${matchedOrg.impact}<br><br>Opening an email so you can express your interest and the amount to the matched organization.<br><br>You can match another need or continue.`);
+  sendInterestEmail(amount);
   document.getElementById('amounts').style.display = 'none';
   matchedOrg = null;
 }
