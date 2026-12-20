@@ -1,0 +1,115 @@
+{
+  "organizations": [
+    {
+      "id": 1,
+      "name": "Feeding America",
+      "website": "https://www.feedingamerica.org/",
+      "email": "info@feedingamerica.org",
+      "focus": ["food bank", "distribution", "food rescue", "us"],
+      "regions": ["united states", "us", "america", "north america"],
+      "impact": "Nationwide network of 200+ food banks and 60,000+ programs distributing billions of meals annually in the US.",
+      "type": "network",
+      "scope": "national-us"
+    },
+    {
+      "id": 2,
+      "name": "World Food Programme (WFP)",
+      "website": "https://www.wfp.org/",
+      "email": "community@wfp.org",
+      "focus": ["emergency", "global", "nutrition", "school meals", "humanitarian"],
+      "regions": ["global", "worldwide", "africa", "asia", "middle east", "latin america", "crisis", "conflict"],
+      "impact": "World's largest humanitarian food assistance organization. Supports over 100 million people yearly with emergency aid, nutrition, and resilience programs across dozens of countries.",
+      "type": "international",
+      "scope": "global"
+    },
+    {
+      "id": 3,
+      "name": "The Global FoodBanking Network (GFN)",
+      "website": "https://www.foodbanking.org/",
+      "email": "info@foodbanking.org",
+      "focus": ["food bank", "global", "waste reduction", "agricultural recovery"],
+      "regions": ["global", "africa", "asia", "latin america", "europe", "50 countries", "worldwide"],
+      "impact": "Coordinates community-led food banks in 50+ countries. Served ~2 billion meals to 40+ million people while diverting hundreds of millions of kg of food from waste.",
+      "type": "network",
+      "scope": "global"
+    },
+    {
+      "id": 4,
+      "name": "World Central Kitchen (WCK)",
+      "website": "https://wck.org/",
+      "email": "donations@wck.org",
+      "focus": ["emergency", "hot meals", "disaster", "crisis", "chefs"],
+      "regions": ["global", "worldwide", "disaster", "crisis", "haiti", "ukraine", "gaza", "caribbean", "latin america"],
+      "impact": "Rapid-response chef-prepared meals. Has served hundreds of millions of meals in 50+ countries during disasters and humanitarian crises.",
+      "type": "emergency",
+      "scope": "global"
+    },
+    {
+      "id": 5,
+      "name": "Action Against Hunger",
+      "website": "https://www.actionagainsthunger.org/",
+      "email": "info@actionagainsthunger.org",
+      "focus": ["nutrition", "malnutrition", "treatment", "global", "water", "sanitation"],
+      "regions": ["global", "africa", "asia", "middle east", "latin america", "50 countries"],
+      "impact": "Reaches 20+ million people yearly. Treats hundreds of thousands of malnourished children and addresses root causes of hunger.",
+      "type": "nutrition",
+      "scope": "global"
+    },
+    {
+      "id": 6,
+      "name": "Rise Against Hunger",
+      "website": "https://www.riseagainsthunger.org/",
+      "email": "info@riseagainsthunger.org",
+      "focus": ["meals", "packaging", "global", "volunteer"],
+      "regions": ["global", "worldwide", "africa", "asia", "latin america"],
+      "impact": "Packages and distributes tens of millions of meals annually through volunteer events and partner networks worldwide.",
+      "type": "meals",
+      "scope": "global"
+    },
+    {
+      "id": 7,
+      "name": "Heifer International",
+      "website": "https://www.heifer.org/",
+      "email": "info@heifer.org",
+      "focus": ["agriculture", "livestock", "sustainable", "long-term", "farming"],
+      "regions": ["global", "africa", "asia", "latin america", "worldwide"],
+      "impact": "Provides livestock, training, and sustainable agriculture support to help families achieve long-term food security and self-reliance.",
+      "type": "agriculture",
+      "scope": "global"
+    },
+    {
+      "id": 8,
+      "name": "Food for the Poor",
+      "website": "https://www.foodforthepoor.org/",
+      "email": "info@foodforthepoor.org",
+      "focus": ["food aid", "housing", "global", "caribbean", "latin america"],
+      "regions": ["caribbean", "latin america", "haiti", "jamaica", "global"],
+      "impact": "Delivers food, housing, and development aid primarily in the Caribbean and Latin America, reaching millions with meals and basic support.",
+      "type": "aid",
+      "scope": "regional"
+    },
+    {
+      "id": 9,
+      "name": "India FoodBanking Network",
+      "website": "https://www.indiafoodbanking.org/",
+      "email": "info@indiafoodbanking.org",
+      "focus": ["food bank", "india", "asia", "rescue"],
+      "regions": ["india", "asia", "south asia"],
+      "impact": "Network of food banks across India recovering surplus food and distributing it to communities facing hunger.",
+      "type": "network",
+      "scope": "national-india"
+    },
+    {
+      "id": 10,
+      "name": "FoodForward South Africa",
+      "website": "https://foodforwardsa.org/",
+      "email": "info@foodforwardsa.org",
+      "focus": ["food bank", "africa", "rescue", "distribution"],
+      "regions": ["south africa", "africa"],
+      "impact": "South Africa's largest food bank network, recovering and redistributing surplus food to reduce hunger and waste.",
+      "type": "network",
+      "scope": "national-africa"
+    }
+  ],
+  "notes": "Public impact data compiled from organizational websites and reports. Matching is keyword- and region-based. Expand this file to add more organizations worldwide. Contact emails are public-facing addresses; verify before production use."
+}

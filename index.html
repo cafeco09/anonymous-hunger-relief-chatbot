@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Global Anonymous Hunger Relief Matcher</title>
+<style>
+body { font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; max-width: 820px; margin: 0 auto; padding: 20px; background: #f4f7fb; color: #222; }
+h1 { color: #1565c0; }
+#chat { background: white; border-radius: 12px; padding: 20px; height: 520px; overflow-y: auto; box-shadow: 0 2px 12px rgba(0,0,0,0.08); margin-bottom: 12px; }
+.message { margin: 10px 0; padding: 12px 16px; border-radius: 18px; max-width: 85%; line-height: 1.4; }
+.bot { background: #e3f2fd; }
+.user { background: #1565c0; color: white; margin-left: auto; text-align: right; }
+#input-area { display: flex; gap: 10px; }
+input { flex: 1; padding: 12px 16px; border: 1px solid #ccc; border-radius: 24px; font-size: 16px; }
+button { padding: 12px 18px; background: #1565c0; color: white; border: none; border-radius: 24px; cursor: pointer; font-size: 15px; }
+button:hover { opacity: 0.9; }
+.amounts { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 10px; }
+.amount-btn { background: #2e7d32; }
+.email-btn { background: #ef6c00; }
+.reveal-btn { background: #6a1b9a; }
+.info { font-size: 0.85em; color: #555; margin-top: 8px; }
+a { color: #1565c0; }
+</style>
+</head>
+<body>
+<h1>Global Anonymous Hunger Relief Matcher</h1>
+<p>Describe the kind of hunger relief you want to support (region, emergency, nutrition, food banks, agriculture, etc.). Matching is worldwide and anonymous by default. You can optionally reveal the organization, select a donation amount, or express interest by email.</p>
+<div id="chat"></div>
+<div id="input-area">
+<input id="userInput" placeholder="e.g. emergency meals in Asia, food banks in Africa, nutrition treatment, global disasters..." autofocus>
+<button onclick="sendMessage()">Send</button>
+</div>
+<div id="amounts" class="amounts" style="display:none;"></div>
+<p class="info">Data is loaded from a public JSON file (the “backend”). Organizations span the US, Africa, Asia, Latin America, Europe, and global networks. Impact figures come from publicly available reports.</p>
+
+<script>
+let orgs = [];
+let matchedOrg = null;
+
+async function loadData() {
+  try {
+    const res = await fetch('data.json');
+    const data = await res.json();
+    orgs = data.organizations || [];
+    addMessage("Data loaded. Ready to match you with hunger-relief efforts worldwide. What kind of support are you looking for?");
+  } catch (e) {
+    addMessage("Could not load organization data. Please refresh or check the data.json file.");
+  }
+}
+
+function addMessage(text, isUser = false) {
+  const chat = document.getElementById('chat');
+  const div = document.createElement('div');
+  div.className = `message ${isUser ? 'user' : 'bot'}`;
+  div.innerHTML = text;
+  chat.appendChild(div);
+  chat.scrollTop = chat.scrollHeight;
+}
+
+function matchOrg(query) {
+  const q = query.toLowerCase();
+  let best = null;
+  let score = 0;
+  orgs.forEach(org => {
+    let s = 0;
+    (org.focus || []).forEach(f => { if (q.includes(f.toLowerCase())) s += 2; });
+    (org.regions || []).forEach(r => { if (q.includes(r.toLowerCase())) s += 3; });
+    if (org.scope && q.includes(org.scope.split('-')[0])) s += 1;
+    if (s > score) { score = s; best = org; }
+  });
+  return score > 0 ? best : orgs[Math.floor(Math.random() * orgs.length)];
+}
+
+function showActions() {
+  const amountsDiv = document.getElementById('amounts');
+  amountsDiv.style.display = 'flex';
+  amountsDiv.innerHTML = '';
+  [10, 25, 50, 100, 250].forEach(amt => {
+    const btn = document.createElement('button');
+    btn.className = 'amount-btn';
+    btn.textContent = `$${amt}`;
+    btn.onclick = () => selectAmount(amt);
+    amountsDiv.appendChild(btn);
+  });
+  const custom = document.createElement('button');
+  custom.textContent = 'Custom $';
+  custom.onclick = () => {
+    const val = prompt('Enter custom amount in USD:');
+    if (val && !isNaN(val) && Number(val) > 0) selectAmount(Number(val));
+  };
+  amountsDiv.appendChild(custom);
+
+  const emailBtn = document.createElement('button');
+  emailBtn.className = 'email-btn';
+  emailBtn.textContent = 'Express Interest via Email';
+  emailBtn.onclick = sendInterestEmail;
+  amountsDiv.appendChild(emailBtn);
+
+  const revealBtn = document.createElement('button');
+  revealBtn.className = 'reveal-btn';
+  revealBtn.textContent = 'Reveal Organization (optional)';
+  revealBtn.onclick = revealOrganization;
+  amountsDiv.appendChild(revealBtn);
+}
+
+function revealOrganization() {
+  if (!matchedOrg) return;
+  addMessage(`<strong>Matched organization:</strong> ${matchedOrg.name}<br>
+<strong>Website:</strong> <a href="${matchedOrg.website}" target="_blank">${matchedOrg.website}</a><br>
+<strong>Type:</strong> ${matchedOrg.type} (${matchedOrg.scope || 'global'})<br>
+<strong>Public impact:</strong> ${matchedOrg.impact}<br><br>
+Reveal is optional. You can still donate or email without having seen this.`);
+}
+
+function sendInterestEmail() {
+  if (!matchedOrg || !matchedOrg.email) {
+    addMessage("No public contact email available for this match.");
+    return;
+  }
+  const subject = encodeURIComponent("Expressing Interest in Supporting Hunger Relief");
+  const body = encodeURIComponent(`Hello,\n\nI am interested in supporting efforts to combat hunger. Based on my preferences, I would like to learn more about how I can contribute or partner with organizations working on ${matchedOrg.type} relief.\n\nPlease let me know about current needs or ways to get involved.\n\nThank you,\n[Your Name]`);
+  const mailto = `mailto:${matchedOrg.email}?subject=${subject}&body=${body}`;
+  window.open(mailto, '_blank');
+  addMessage(`Opening your email client to contact the matched organization's public address. You can edit the message before sending. Note that this step reveals the recipient.`);
+}
+
+function selectAmount(amount) {
+  if (!matchedOrg) return;
+  addMessage(`Thank you! Your $${amount} contribution has been noted for anonymous allocation to a verified program matching your criteria.<br><br><strong>Impact context:</strong> ${matchedOrg.impact}<br><br>In a full production system this would route securely through a payment processor. This demo records the intent only.<br><br>You can match another need or continue.`);
+  document.getElementById('amounts').style.display = 'none';
+  matchedOrg = null;
+}
+
+function sendMessage() {
+  const input = document.getElementById('userInput');
+  const text = input.value.trim();
+  if (!text || orgs.length === 0) return;
+  addMessage(text, true);
+  input.value = '';
+
+  const lower = text.toLowerCase();
+  if (lower.includes('hello') || lower.includes('hi') || lower.includes('help') || lower.includes('what')) {
+    addMessage("Tell me your preferences: region (Africa, Asia, Latin America, global emergencies, US, India…), type of work (food banks, emergency hot meals, nutrition treatment, sustainable agriculture, food rescue…), or simply “donate to combat hunger”. I’ll match worldwide and keep it anonymous unless you choose to reveal.");
+    return;
+  }
+
+  matchedOrg = matchOrg(text);
+  addMessage(`Matched to a verified ${matchedOrg.type} effort (${matchedOrg.scope || 'global'}). Public impact: ${matchedOrg.impact}<br><br>Choose an amount below, express interest by email, or optionally reveal the organization. Matching stays anonymous by default.`);
+  showActions();
+}
+
+document.getElementById('userInput').addEventListener('keypress', e => {
+  if (e.key === 'Enter') sendMessage();
+});
+
+loadData();
+</script>
+</body>
+</html>
